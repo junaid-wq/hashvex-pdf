@@ -13,6 +13,7 @@ export interface PageConfig {
   defaultTargetValue?: number;
   defaultTargetUnit?: 'KB' | 'MB';
   defaultGrayscale?: boolean;
+  defaultMode?: 'compress' | 'images' | 'word';
   relatedSlugs: string[];
   faqs: FaqItem[];
   bodyHtml: string;
@@ -746,101 +747,131 @@ export const PAGES: PageConfig[] = [
       }
     ]
   }
-  ,{
-    slug: "images-to-pdf",
-    kind: "tool",
-    defaultMode: "images",
-    title: "Images to PDF Converter Free (JPG, PNG, WebP — Zero Uploads) — Hashvex PDF",
-    metaDescription: "Convert JPG, PNG, and WebP photos or document scans into a single multi-page PDF locally in your browser. Optionally compress under 100 KB, 200 KB, or 2 MB for portal uploads.",
-    h1: "Free Images to PDF Converter (Zero Uploads, Instant Multi-Page PDF)",
-    subtitle: "Combine phone photos, ID scans, and screenshots (JPG, PNG, WebP) into a clean A4 or US Letter PDF 100% locally in your browser—and optionally compress to exact KB limits.",
+    ,{
+    slug: 'images-to-pdf',
+    kind: 'tool',
+    defaultMode: 'images',
+    title: 'Images to PDF Converter Free (JPG, PNG, WebP — Zero Uploads) — Hashvex PDF',
+    metaDescription: 'Convert JPG, PNG, and WebP photos or document scans into a single multi-page PDF locally in your browser. Optionally compress under 100 KB, 200 KB, or 2 MB for portal uploads.',
+    h1: 'Free Images to PDF Converter (Zero Uploads, Instant Multi-Page PDF)',
+    answerFirst: 'Select one or more JPG, PNG, or WebP images above, choose A4, US Letter, or original dimensions, and convert them into a single PDF locally in your browser. Your ID scans, certificates, and photos never leave your device—and you can optionally cap the output PDF under 100 KB, 200 KB, or 2 MB in one step.',
     defaultTargetValue: 200,
-    defaultTargetUnit: "KB",
+    defaultTargetUnit: 'KB',
     defaultGrayscale: false,
-    badge: "Images to PDF • Zero Cloud Uploads",
-    summary: "Hashvex Images to PDF converts multiple JPG, PNG, and WebP files into a single paginated PDF entirely inside your browser's local RAM. Your IDs, certificates, and receipts are never uploaded to external servers, and you can cap the output size under 100 KB, 200 KB, or 2 MB in one step.",
-    relatedSlugs: ["jpg-to-pdf", "word-to-pdf", "compress-pdf-to-200kb", "compress-pdf-for-ssc"],
+    relatedSlugs: ['jpg-to-pdf', 'word-to-pdf', 'compress-pdf-under-100kb', 'compress-pdf-under-200kb'],
     faqs: [
       {
-        question: "How do I convert multiple JPG or PNG images into one PDF offline-safe?",
-        answer: "Select the Images to PDF tab, choose all your JPG, PNG, or WebP photos at once, pick A4 or US Letter layout, and click Convert Images to PDF. All images are embedded locally inside your browser tab."
+        question: 'How do I convert multiple JPG or PNG images into one PDF without uploading them?',
+        answer: 'Click the dropzone in the Images to PDF tab, select all your JPG, PNG, or WebP files at once, choose A4 or US Letter page layout, and click Convert Images to PDF. Every page is assembled locally inside your browser memory.'
       },
       {
-        question: "Can I convert images to PDF and compress under 100 KB or 200 KB at the same time?",
-        answer: "Yes. Check 'Also compress output under target size', enter 100 KB or 200 KB, and Hashvex PDF will automatically optimize the generated PDF to fit government and university portal limits."
+        question: 'Can I convert images to PDF and compress under 100 KB or 200 KB at the same time?',
+        answer: 'Yes. Check "Also compress output under target size", enter 100 KB or 200 KB, and Hashvex PDF will automatically optimize the generated PDF to fit government and university portal limits.'
+      },
+      {
+        question: 'Does Hashvex add watermarks or daily limits to converted PDFs?',
+        answer: 'No. Because all PDF generation runs locally on your own device using pdf-lib, there are zero watermarks, zero signups, and zero daily file limits.'
       }
-    ]
+    ],
+    bodyHtml: `
+      <section class="content-section">
+        <h2>Why Convert Images to PDF Locally in Your Browser?</h2>
+        <p>Government recruitment portals (UPSC, SSC, Passport Seva), US immigration filings (USCIS, NVC CEAC), and university application systems rarely accept loose phone photos. Uploading front-and-back ID cards, mark sheets, or signed affidavits to a cloud converter exposes sensitive personal records to third-party servers. Hashvex PDF builds the PDF directly inside your browser tab so your files never cross the network.</p>
+        <h3>Key Features of Hashvex Images to PDF</h3>
+        <ul>
+          <li><strong>Multi-Format Support:</strong> Combine <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, and <code>.webp</code> images into a single ordered PDF document.</li>
+          <li><strong>Smart Orientation &amp; Margins:</strong> Automatically rotates A4 or US Letter pages to match portrait or landscape photos while preserving clean margins.</li>
+          <li><strong>One-Step Portal Size Capping:</strong> Enable target-size compression to immediately shrink multi-page photo scans under 100 KB, 200 KB, 300 KB, or 2 MB.</li>
+        </ul>
+      </section>
+    `
   },
   {
-    slug: "jpg-to-pdf",
-    kind: "tool",
-    defaultMode: "images",
-    title: "JPG to PDF Converter Online Free (No Watermark, Local Browser) — Hashvex PDF",
-    metaDescription: "Turn JPG and JPEG camera scans into a clean A4 PDF without watermarks or server uploads. Built for USCIS, NVC CEAC, UPSC, SSC, and Passport Seva submissions.",
-    h1: "Convert JPG to PDF Online Free (No Watermarks, 100% Private)",
-    subtitle: "Merge front-and-back JPG scans into a single A4 PDF in seconds without sending sensitive documents to cloud servers.",
+    slug: 'jpg-to-pdf',
+    kind: 'tool',
+    defaultMode: 'images',
+    title: 'JPG to PDF Converter Online Free (No Watermark, Local Browser) — Hashvex PDF',
+    metaDescription: 'Turn JPG and JPEG camera scans into a clean A4 PDF without watermarks or server uploads. Built for USCIS, NVC CEAC, UPSC, SSC, and Passport Seva submissions.',
+    h1: 'Convert JPG to PDF Online Free (No Watermarks, 100% Private)',
+    answerFirst: 'Drop your JPG or JPEG photos into the tool above to merge them into an A4 or US Letter PDF instantly in your browser. Zero watermarks, zero server uploads, and optional automatic compression under 100 KB or 200 KB for strict portal uploads.',
     defaultTargetValue: 200,
-    defaultTargetUnit: "KB",
+    defaultTargetUnit: 'KB',
     defaultGrayscale: false,
-    badge: "JPG to PDF • No Watermark",
-    summary: "Convert single or multi-page JPEG photos into an A4 or US Letter PDF directly inside your web browser with zero watermarks, zero daily limits, and zero server uploads.",
-    relatedSlugs: ["images-to-pdf", "word-to-pdf", "compress-pdf-for-upsc", "compress-pdf-for-nvc-ceac"],
+    relatedSlugs: ['images-to-pdf', 'word-to-pdf', 'compress-pdf-under-100kb', 'compress-pdf-under-300kb'],
     faqs: [
       {
-        question: "Does Hashvex add watermarks or page limits when converting JPG to PDF?",
-        answer: "No. Hashvex PDF adds zero watermarks and places no artificial limits on page counts because all processing runs on your own device."
+        question: 'Does Hashvex add watermarks or page limits when converting JPG to PDF?',
+        answer: 'No. Hashvex PDF adds zero watermarks and places no artificial limits on page counts because all processing runs locally on your device.'
       },
       {
-        question: "Does it automatically rotate landscape photos to fit A4 pages?",
-        answer: "Yes. When A4 Standard or US Letter is selected, Hashvex automatically matches portrait or landscape orientation to each image's aspect ratio."
+        question: 'Does it automatically rotate landscape photos to fit A4 pages?',
+        answer: 'Yes. When A4 Standard or US Letter is selected, Hashvex automatically matches portrait or landscape orientation to each image aspect ratio.'
       }
-    ]
+    ],
+    bodyHtml: `
+      <section class="content-section">
+        <h2>How to Merge Multiple JPG Scans into One A4 PDF</h2>
+        <ol>
+          <li>Click the upload area above and select one or multiple <code>.jpg</code> or <code>.jpeg</code> photos from your phone or computer.</li>
+          <li>Choose <strong>A4 Standard</strong> (recommended for Indian and European portals), <strong>US Letter</strong> (recommended for USCIS/IRS/Common App), or <strong>Original Image Size</strong>.</li>
+          <li>Optionally check <strong>Also compress output under target size</strong> and click <strong>Convert Images to PDF</strong> to download immediately.</li>
+        </ol>
+      </section>
+    `
   },
   {
-    slug: "word-to-pdf",
-    kind: "tool",
-    defaultMode: "word",
-    title: "Word to PDF Converter Free (.DOCX to PDF — Zero Server Uploads) — Hashvex PDF",
-    metaDescription: "Convert Microsoft Word (.docx) resumes, cover letters, affidavits, and academic reports to PDF locally in your browser. Zero uploads to protect confidential text.",
-    h1: "Free Word (.DOCX) to PDF Converter (Zero Uploads, Instant A4 PDF)",
-    subtitle: "Convert Word resumes, legal affidavits, and university reports into clean A4 PDFs directly in your browser without exposing private documents to cloud servers.",
+    slug: 'word-to-pdf',
+    kind: 'tool',
+    defaultMode: 'word',
+    title: 'Word to PDF Converter Free (.DOCX to PDF — Zero Server Uploads) — Hashvex PDF',
+    metaDescription: 'Convert Microsoft Word (.docx) resumes, cover letters, affidavits, and academic reports to PDF locally in your browser. Zero uploads to protect confidential text.',
+    h1: 'Free Word (.DOCX) to PDF Converter (Zero Uploads, Instant A4 PDF)',
+    answerFirst: 'Select any Microsoft Word (.docx) file above to convert headings, paragraphs, tables, and embedded images into a paginated A4 PDF locally in your browser. Your resumes, contracts, and letters are never uploaded to any external server.',
     defaultTargetValue: 500,
-    defaultTargetUnit: "KB",
+    defaultTargetUnit: 'KB',
     defaultGrayscale: false,
-    badge: "Word to PDF • .DOCX Local Engine",
-    summary: "Hashvex Word to PDF parses .docx headings, paragraphs, tables, and embedded images directly inside your browser and exports a paginated A4 PDF—keeping resumes, contracts, and personal letters 100% off external servers.",
-    relatedSlugs: ["docx-to-pdf", "images-to-pdf", "compress-pdf-to-1mb", "compress-pdf-for-common-app"],
+    relatedSlugs: ['docx-to-pdf', 'images-to-pdf', 'compress-pdf-under-500kb', 'compress-pdf-under-1mb'],
     faqs: [
       {
-        question: "Is it safe to convert confidential Word resumes or contracts to PDF here?",
-        answer: "Yes. Unlike cloud converters that upload your .docx file to remote servers, Hashvex parses and renders your Word document strictly inside your browser's local memory."
+        question: 'Is it safe to convert confidential Word resumes or contracts to PDF here?',
+        answer: 'Yes. Unlike cloud converters that upload your .docx file to remote servers, Hashvex parses and renders your Word document strictly inside your browser memory.'
       },
       {
-        question: "Can I also shrink the converted Word PDF under a strict KB limit?",
-        answer: "Yes. Enable 'Also compress output under target size' before clicking Convert Word to PDF to automatically fit the exported PDF under 200 KB, 500 KB, or 1 MB."
+        question: 'Can I also shrink the converted Word PDF under a strict KB limit?',
+        answer: 'Yes. Enable "Also compress output under target size" before clicking Convert Word to PDF to automatically fit the exported PDF under 200 KB, 500 KB, or 1 MB.'
       }
-    ]
+    ],
+    bodyHtml: `
+      <section class="content-section">
+        <h2>Private Browser-Based Word (.DOCX) to PDF Conversion</h2>
+        <p>Resumes, legal affidavits, offer letters, and university seminar reports often contain personal contact details, academic IDs, or proprietary project data. Hashvex PDF reads the OpenXML (<code>.docx</code>) archive directly in JavaScript inside your browser tab, formats clean A4 pages, and outputs a standard PDF without transmitting your document over the internet.</p>
+      </section>
+    `
   },
   {
-    slug: "docx-to-pdf",
-    kind: "tool",
-    defaultMode: "word",
-    title: "DOCX to PDF Converter Online Free (Client-Side, No Signup) — Hashvex PDF",
-    metaDescription: "Convert .docx files to A4 PDF instantly in Chrome, Edge, Safari, or Firefox without Microsoft Word installed and without uploading files.",
-    h1: "Convert DOCX to PDF Online Free (No Signup, 100% Client-Side)",
-    subtitle: "Turn .docx files into clean, shareable PDFs in one click without installing desktop office suites or uploading files online.",
+    slug: 'docx-to-pdf',
+    kind: 'tool',
+    defaultMode: 'word',
+    title: 'DOCX to PDF Converter Online Free (Client-Side, No Signup) — Hashvex PDF',
+    metaDescription: 'Convert .docx files to A4 PDF instantly in Chrome, Edge, Safari, or Firefox without Microsoft Word installed and without uploading files.',
+    h1: 'Convert DOCX to PDF Online Free (No Signup, 100% Client-Side)',
+    answerFirst: 'Choose any .docx document above to generate a clean, paginated A4 PDF directly in your web browser—no Microsoft Word installation, no account signup, and zero server uploads required.',
     defaultTargetValue: 500,
-    defaultTargetUnit: "KB",
+    defaultTargetUnit: 'KB',
     defaultGrayscale: false,
-    badge: "DOCX to PDF • No Signup",
-    summary: "Convert modern .docx Word documents into paginated A4 PDF files locally in any modern browser—ideal for resumes, seminar reports, and application forms.",
-    relatedSlugs: ["word-to-pdf", "images-to-pdf", "compress-pdf-for-uscis", "compress-pdf-to-500kb"],
+    relatedSlugs: ['word-to-pdf', 'images-to-pdf', 'compress-pdf-under-500kb', 'compress-pdf-under-200kb'],
     faqs: [
       {
-        question: "Do I need Microsoft Word installed to convert DOCX to PDF?",
-        answer: "No. Hashvex parses the OpenXML (.docx) container directly in JavaScript inside your web browser on Windows, macOS, Linux, Android, or iOS."
+        question: 'Do I need Microsoft Word installed to convert DOCX to PDF?',
+        answer: 'No. Hashvex parses the OpenXML (.docx) container directly in JavaScript inside Chrome, Edge, Safari, or Firefox on desktop and mobile.'
       }
-    ]
+    ],
+    bodyHtml: `
+      <section class="content-section">
+        <h2>Instant .DOCX to PDF on Windows, macOS, Linux, and Mobile</h2>
+        <p>Whether you created your document in Microsoft Word, Google Docs, LibreOffice Writer, or WPS Office, exporting as <code>.docx</code> and dropping it into Hashvex PDF produces a universal A4 PDF ready for email, job portals, or printing.</p>
+      </section>
+    `
   }
 ];
 
