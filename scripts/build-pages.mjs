@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createServer } from 'vite';
 
 const DOMAIN = 'https://pdf.hashvex.tech';
-const TODAY = '2026-11-27';
+const TODAY = '2026-11-28';
 const DIST_DIR = path.resolve('dist');
 
 function escapeHtml(str) {
@@ -36,7 +36,7 @@ function buildJsonLd(page) {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description: page.metaDescription,
-      author: { '@type': 'Person', name: 'Mohammad Junaid', url: 'https://github.com/junaid-wq' }
+      dateModified: '2026-11-28', publisher: { '@type': 'Organization', name: 'HASHVEX', url: 'https://hashvex.tech/' }, author: { '@type': 'Person', name: 'Mohammad Junaid', url: 'https://github.com/junaid-wq' }
     });
   }
   if (page.faqs && page.faqs.length > 0) {
@@ -62,7 +62,7 @@ function renderHtml(page, pageMap, assets) {
         <div id="compressor-root"
              data-default-value="${page.defaultTargetValue ?? 200}"
              data-default-unit="${page.defaultTargetUnit ?? 'KB'}"
-             data-default-grayscale="${page.defaultGrayscale ? 'true' : 'false'}">
+             data-default-grayscale="${page.defaultGrayscale ? 'true' : 'false'}" data-default-mode="${page.defaultMode ?? 'compress'}">
           <noscript><p class="banner banner-error">JavaScript is required to run the local browser PDF compressor.</p></noscript>
         </div>
       </section>`
