@@ -1,3 +1,5 @@
+import { inject } from '@vercel/analytics';
+inject();
 import { compressPdfToTarget, formatBytes, inspectPdf } from './compress';
 import { imagesToPdf, wordToPdf } from './convert';
 
