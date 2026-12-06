@@ -458,7 +458,7 @@ export const PAGES: PageConfig[] = [
       <h2>3. Advertising Disclosures</h2>
       <p>To keep this tool free without usage limits, pages may display clearly labeled advertising slots. Any future ad provider integration will be disclosed here with appropriate consent controls where required by law.</p>
       <h2>4. Contact</h2>
-      <p>If you have any privacy questions, email <a href="mailto:md.junaid211234@gmail.com">md.junaid211234@gmail.com</a>.</p>
+      <p>If you have any privacy questions, email <a href="mailto:support@hashvex.tech">support@hashvex.tech</a>.</p>
     `
   },
   {
@@ -493,7 +493,7 @@ export const PAGES: PageConfig[] = [
     faqs: [],
     bodyHtml: `
       <h2>Direct Email Support</h2>
-      <p>You can contact Mohammad Junaid directly at <a href="mailto:md.junaid211234@gmail.com">md.junaid211234@gmail.com</a>.</p>
+      <p>You can contact Mohammad Junaid directly at <a href="mailto:support@hashvex.tech">support@hashvex.tech</a>.</p>
       <h2>Helpful Details to Include for Bug Reports</h2>
       <ul>
         <li>Your browser and operating system (for example, Chrome on Windows or Safari on iOS).</li>

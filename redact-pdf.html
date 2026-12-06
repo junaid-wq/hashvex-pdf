@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline PDF Redactor &amp; Metadata Scrubber (True Flattened Blackout) | Hashvex PDF</title>
+  <meta name="description" content="Permanently black out sensitive text, signatures, or IDs in PDFs and strip hidden author metadata 100% offline in your browser. Zero uploads?redacted pages are raster-flattened so text cannot be copied." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://pdf.hashvex.tech/redact-pdf" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hashvex PDF" />
+  <meta property="og:title" content="Offline PDF Redactor &amp; Metadata Scrubber | Hashvex PDF" />
+  <meta property="og:description" content="True destructive PDF redaction and metadata removal running 100% inside your local browser with zero server uploads." />
+  <meta property="og:url" content="https://pdf.hashvex.tech/redact-pdf" />
+  <meta name="google-adsense-account" content="ca-pub-4317028384309274" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4317028384309274" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hashvex Offline PDF Redactor & Metadata Scrubber","url":"https://pdf.hashvex.tech/redact-pdf","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"HASHVEX","url":"https://hashvex.tech/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can someone remove the black boxes or copy the hidden text after using this tool?","acceptedAnswer":{"@type":"Answer","text":"No. Unlike basic PDF editors that only place a removable black rectangle annotation over live text, Hashvex PDF renders every redacted page to a flat 2x pixel image with the blackout painted permanently into the pixels, destroying the underlying text layer."}},{"@type":"Question","name":"Are my bank statements, tax returns, or IDs uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"Never. Both PDF.js canvas rendering and pdf-lib reconstruction execute strictly inside your local device memory. You can even disconnect Wi-Fi after loading the page."}},{"@type":"Question","name":"What hidden metadata does the scrubber remove?","acceptedAnswer":{"@type":"Answer","text":"It wipes Title, Author, Subject, Keywords, Creator software (e.g., Word/Acrobat), Producer, CreationDate, and ModificationDate fields from the PDF info dictionary."}},{"@type":"Question","name":"Should I enable Flatten All Pages for legal or KYC submissions?","acceptedAnswer":{"@type":"Answer","text":"Enable Flatten All Pages if you want every single page converted to flat uneditable images (ideal for scanned IDs and bank statements). Leave it unchecked to keep unredacted text pages crisp and searchable while permanently flattening only the pages containing blackout boxes."}}]}</script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #05060a; color: #e2e8f0; line-height: 1.6; }
+    a { color: #22d3ee; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(5,6,10,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148,163,184,0.15); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { font-weight: 800; font-size: 18px; color: #fff; display: flex; align-items: center; gap: 6px; letter-spacing: 0.03em; }
+    .brand-hash { color: #22d3ee; }
+    .brand-badge { font-size: 11px; background: rgba(34,211,238,0.16); color: #22d3ee; padding: 2px 7px; border-radius: 6px; }
+    .header-nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 600; }
+    .header-nav a { color: #cbd5e1; }
+    .header-nav a.active, .header-nav a:hover { color: #22d3ee; text-decoration: none; }
+    main { padding: 34px 0 54px; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #34d399; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); color: #fff; line-height: 1.15; }
+    .lead { color: #94a3b8; max-width: 740px; margin: 0 0 22px; font-size: 15px; }
+    .card { background: #0b101d; border: 1px solid rgba(148,163,184,0.16); border-radius: 16px; padding: 22px; margin-bottom: 22px; }
+    .dropzone { border: 2px dashed rgba(34,211,238,0.4); border-radius: 14px; padding: 28px 18px; text-align: center; background: rgba(34,211,238,0.03); cursor: pointer; transition: border-color .2s, background .2s; }
+    .dropzone:hover, .dropzone.drag { border-color: #22d3ee; background: rgba(34,211,238,0.08); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0; padding: 12px; background: #070a13; border: 1px solid rgba(148,163,184,0.15); border-radius: 12px; }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { border: 0; border-radius: 9px; padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: #22d3ee; color: #041019; }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.22); }
+    .btn-danger { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
+    select { background: #0f172a; color: #fff; border: 1px solid rgba(148,163,184,0.25); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    .canvas-wrap { display: flex; justify-content: center; background: #03050a; border: 1px solid rgba(148,163,184,0.18); border-radius: 12px; padding: 12px; overflow-x: auto; }
+    #rdCanvas { max-width: 100%; height: auto; cursor: crosshair; touch-action: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .meta-chip { background: #070a13; border: 1px solid rgba(148,163,184,0.14); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #94a3b8; }
+    .meta-chip strong { color: #e2e8f0; font-weight: 600; }
+    .opts { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 14px 0; font-size: 13px; color: #cbd5e1; }
+    .opts label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+    th { color: #fff; background: rgba(15,23,42,0.7); }
+    article h2 { color: #fff; font-size: 21px; margin: 0 0 10px; }
+    article h3 { color: #fff; font-size: 16px; margin: 18px 0 8px; }
+    article p { color: #cbd5e1; font-size: 14px; margin: 0 0 12px; }
+    .site-footer { border-top: 1px solid rgba(148,163,184,0.15); padding: 26px 0 36px; text-align: center; font-size: 12px; color: #94a3b8; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-hash">#</span><span>HASHVEX</span><span class="brand-badge">PDF</span></a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="/">All Sizes</a>
+        <a href="/compress-scanned-pdf">Scanned PDF</a>
+        <a href="/redact-pdf" class="active">Redact PDF</a>
+        <a href="https://hashvex.tech">More Hashvex tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="pill">Zero Uploads &bull; Destructive Pixel Flattening</span>
+    <h1>Offline PDF Redactor &amp; Metadata Scrubber</h1>
+    <p class="lead">Permanently black out bank account numbers, Aadhaar/SSN IDs, addresses, or signatures and wipe hidden PDF author metadata <strong>100% inside your browser</strong>. Redacted pages are raster-flattened so hidden text can never be selected or copied back out.</p>
+
+    <section class="card">
+      <div id="rdDrop" class="dropzone">
+        <input id="rdFile" type="file" accept="application/pdf" style="display:none" />
+        <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:5px;">Drop a Private PDF Here (or Click to Select)</div>
+        <div id="rdFileInfo" style="font-size:12px;color:#94a3b8;">100% Client-Side RAM Processing &bull; Works even with Wi-Fi turned off</div>
+      </div>
+
+      <div id="rdStatus" style="margin-top:12px;font-size:13px;color:#22d3ee;">Select any PDF to begin inspecting metadata and drawing permanent redaction boxes.</div>
+
+      <div id="rdWorkspace" style="display:none;">
+        <div id="rdMetaList" class="meta-grid"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button id="rdPrev" class="btn btn-secondary" type="button">&larr; Prev</button>
+            <span id="rdPageLabel" style="font-size:13px;font-weight:700;color:#fff;padding:0 6px;">Page 1 / 1</span>
+            <button id="rdNext" class="btn btn-secondary" type="button">Next &rarr;</button>
+          </div>
+          <div class="toolbar-group">
+            <select id="rdColor" aria-label="Redaction Fill Color">
+              <option value="#000000" selected>Solid Blackout (#000)</option>
+              <option value="#ffffff">Solid Whiteout (#FFF)</option>
+            </select>
+            <button id="rdUndo" class="btn btn-secondary" type="button" disabled>Undo Box</button>
+            <button id="rdClearPage" class="btn btn-danger" type="button" disabled>Clear Page</button>
+            <span id="rdBoxCount" style="font-size:12px;color:#94a3b8;">0 boxes</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="rdCanvas"></canvas>
+        </div>
+
+        <div class="opts">
+          <label><input id="rdScrubMeta" type="checkbox" checked /> Scrub Hidden PDF Metadata (Author, Creator, Producer, Timestamps)</label>
+          <label><input id="rdFlattenAll" type="checkbox" /> Flatten All Pages to Uneditable Images (Maximum Privacy)</label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button id="rdExport" class="btn btn-primary" type="button" disabled>Apply Redactions &amp; Download Clean PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="card">
+      <h2>Why Drawing a Black Rectangle in Normal PDF Editors Leaks Your Data</h2>
+      <p>One of the most common privacy mistakes when sharing bank statements, salary slips, court filings, or government KYC scans is drawing a black rectangle using a basic PDF annotation tool. Standard annotation tools simply stack a vector rectangle <em>on top</em> of the original PDF text stream?meaning anyone who opens the file can press <strong>Ctrl+A, Ctrl+C</strong> (or delete the black box in an editor) to read your hidden account number or address verbatim.</p>
+      <p><strong>Hashvex PDF solves this locally with destructive raster flattening:</strong> every page containing a blackout box is rendered at 2.0x high-DPI resolution to an offscreen HTML5 Canvas, the solid blackout boxes are burned directly into the raw pixel grid, and the flattened image replaces the original PDF page via <code>pdf-lib</code>. Because the original text objects and vector paths on that page are completely discarded, nothing survives underneath the blackout.</p>
+
+      <h3>Security Comparison: Local Flattening vs. Cloud Tools &amp; Basic Overlays</h3>
+      <table>
+        <thead><tr><th>Redaction Method</th><th>Text Removed Underneath?</th><th>File Leaves Your Device?</th><th>Hidden Metadata Scrubbed?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hashvex Offline PDF Redactor</strong></td><td style="color:#34d399;font-weight:700;">Yes (2x Pixel Flattened)</td><td style="color:#34d399;font-weight:700;">Never (100% Local RAM)</td><td style="color:#34d399;font-weight:700;">Yes (Full Info Dictionary)</td></tr>
+          <tr><td>Cloud Online PDF Editors</td><td>Varies by paid tier</td><td style="color:#fb7185;">Yes (Uploaded to remote server)</td><td>Often left intact</td></tr>
+          <tr><td>Basic Annotation / Highlight Tool</td><td style="color:#fb7185;">No (Copy-pasteable!)</td><td>No</td><td style="color:#fb7185;">No</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Hidden Metadata Fields Automatically Wiped</h3>
+      <p>Even after blacking out visible text, PDFs exported from Microsoft Word, Chrome Print-to-PDF, Adobe Acrobat, or office scanners routinely embed your full Windows/macOS username in the <code>Author</code> tag, original document title, software version, and exact creation timestamps. Leaving <strong>Scrub Hidden PDF Metadata</strong> checked clears all of those fields before saving.</p>
+      <p>Need to shrink your redacted PDF under a strict portal upload limit? Drop your newly cleaned file straight into our <a href="/">Custom Target-KB PDF Compressor</a> or <a href="/compress-scanned-pdf">Scanned PDF Optimizer</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="/">Home (Custom Size)</a>
+        <a href="/redact-pdf">PDF Redactor</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://hashvex.tech/terms/">Terms of Service</a>
+        <a href="/contact">Contact</a>
+        <a href="https://hashvex.tech">More Hashvex tools</a>
+      </div>
+      <p style="margin:0;">100% browser-based PDF compression &amp; redaction. Files never leave your device.</p>
+      <div style="border-top:1px solid rgba(148,163,184,0.18);margin-top:14px;padding-top:12px;">More Free Browser Tools: <a href="https://skewlux.dev/">Skewlux (Input &amp; Display Labs)</a> &bull; <a href="https://syntraforge.me/">SyntraForge (Image, QR, Frame &amp; Audio)</a> &bull; <a href="https://hashvex.tech/">HashVex (Video &amp; Audio Lab)</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/redact.ts"></script>
+</body>
+</html>
